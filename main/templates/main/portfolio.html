@@ -179,6 +179,10 @@
         </div>
     </nav>
 
+    <div style="color: black;">
+        {{ message }}
+    </div>
+
     <!-- ─── HERO ─────────────────────────────────── -->
     <header class="max-w-5xl mx-auto px-6 pt-24 pb-20">
         <p class="fade-up text-xs tracking-widest uppercase mb-4" style="color:var(--rust);">
@@ -211,45 +215,29 @@
 
     <!-- ─── MARQUEE STRIP ────────────────────────── -->
     <div class="border-y py-3 overflow-hidden" style="border-color:var(--sand);background:var(--ink);">
-        <div style="display:flex;gap:48px;animation:marquee 18s linear infinite;white-space:nowrap;">
-            <!-- duplicated for seamless loop -->
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">REACT</span>
+        <div
+            style="display:flex;gap:48px;animation:marquee 18s linear infinite;white-space:nowrap;transform:translateX(50%);">
+
+            {% for skill in skills %}
+            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">{{ skill.name|upper }}
+            </span>
+
+            {% if not forloop.last %}
             <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">NODE.JS</span>
-            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">TYPESCRIPT</span>
-            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">FIGMA</span>
-            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">POSTGRES</span>
-            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">TAILWIND</span>
-            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">AWS</span>
-            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">REACT</span>
-            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">NODE.JS</span>
-            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">TYPESCRIPT</span>
-            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">FIGMA</span>
-            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">POSTGRES</span>
-            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">TAILWIND</span>
-            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
-            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">AWS</span>
+            {% endif %}
+
+            {% endfor %}
+
         </div>
     </div>
     <style>
         @keyframes marquee {
             from {
-                transform: translateX(0);
+                transform: translateX(50%);
             }
 
             to {
-                transform: translateX(-50%);
+                transform: translateX(-100%);
             }
         }
     </style>
@@ -266,18 +254,16 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-            <!-- Card 1 -->
-            <!-- http://localhost:8000/project-detail/ -->
-            <!-- https://prakash.com.np/project-detail/ -->
-            <a href="{% url 'project_detail_page' %}" class="project-card p-7 block" style="background:white;">
+            {% for project in projects %}
+            <a href="{% url 'project_detail_page' project.id %}" class="project-card p-7 block"
+                style="background:white;">
                 <div class="flex justify-between items-start mb-5">
                     <span class="text-xs tracking-widest uppercase px-2 py-1 skill-tag">SaaS · 2025</span>
                     <i class="fa fa-arrow-right" style="color:var(--rust);"></i>
                 </div>
-                <h3 class="serif font-bold text-xl mb-2" style="color:var(--ink);">Orion Dashboard</h3>
+                <h3 class="serif font-bold text-xl mb-2" style="color:var(--ink);"> {{ project.name }} </h3>
                 <p class="text-xs leading-relaxed mb-5" style="color:var(--muted);">
-                    Analytics platform for e-commerce teams. Built real-time data pipelines and a cohesive design system
-                    from scratch.
+                    {{ project.description }}
                 </p>
                 <div class="flex gap-2 flex-wrap">
                     <span class="skill-tag px-2 py-1">React</span>
@@ -285,9 +271,16 @@
                     <span class="skill-tag px-2 py-1">Node</span>
                 </div>
             </a>
+            {% endfor %}
+
+
+            <!-- Card 1 -->
+            <!-- http://localhost:8000/project-detail/ -->
+            <!-- https://prakash.com.np/project-detail/ -->
+
 
             <!-- Card 2 -->
-            <a href="#" class="project-card p-7 block" style="background:white;">
+            <!-- <a href="#" class="project-card p-7 block" style="background:white;">
                 <div class="flex justify-between items-start mb-5">
                     <span class="text-xs tracking-widest uppercase px-2 py-1 skill-tag">Mobile · 2024</span>
                     <i class="fa fa-arrow-right" style="color:var(--rust);"></i>
@@ -301,10 +294,10 @@
                     <span class="skill-tag px-2 py-1">Expo</span>
                     <span class="skill-tag px-2 py-1">Supabase</span>
                 </div>
-            </a>
+            </a> -->
 
             <!-- Card 3 -->
-            <a href="#" class="project-card p-7 block" style="background:white;">
+            <!-- <a href="#" class="project-card p-7 block" style="background:white;">
                 <div class="flex justify-between items-start mb-5">
                     <span class="text-xs tracking-widest uppercase px-2 py-1 skill-tag">Open Source · 2024</span>
                     <i class="fa fa-arrow-right" style="color:var(--rust);"></i>
@@ -319,10 +312,10 @@
                     <span class="skill-tag px-2 py-1">Radix</span>
                     <span class="skill-tag px-2 py-1">Storybook</span>
                 </div>
-            </a>
+            </a> -->
 
             <!-- Card 4 -->
-            <a href="#" class="project-card p-7 block" style="background:white;">
+            <!-- <a href="#" class="project-card p-7 block" style="background:white;">
                 <div class="flex justify-between items-start mb-5">
                     <span class="text-xs tracking-widest uppercase px-2 py-1 skill-tag">Agency · 2023</span>
                     <i class="fa fa-arrow-right" style="color:var(--rust);"></i>
@@ -337,7 +330,7 @@
                     <span class="skill-tag px-2 py-1">Postgres</span>
                     <span class="skill-tag px-2 py-1">AWS S3</span>
                 </div>
-            </a>
+            </a> -->
         </div>
     </section>
 
