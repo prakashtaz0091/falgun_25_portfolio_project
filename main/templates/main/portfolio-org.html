@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alex Mercer — Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+
+    <style>
+        :root {
+            --cream: #f5f0e8;
+            --ink: #1a1714;
+            --rust: #c0432a;
+            --sand: #d4c5a9;
+            --muted: #7a6f63;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--ink);
+            font-family: 'DM Mono', monospace;
+        }
+
+        h1,
+        h2,
+        h3,
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.35;
+        }
+
+        /* Animated underline */
+        .link-underline {
+            position: relative;
+            display: inline-block;
+        }
+
+        .link-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--rust);
+            transition: width 0.3s ease;
+        }
+
+        .link-underline:hover::after {
+            width: 100%;
+        }
+
+        /* Fade in */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.7s ease both;
+        }
+
+        .delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.22s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.34s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.46s;
+        }
+
+        .delay-5 {
+            animation-delay: 0.58s;
+        }
+
+        /* Project card hover */
+        .project-card {
+            border: 1px solid var(--sand);
+            transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+        }
+
+        .project-card:hover {
+            border-color: var(--rust);
+            transform: translateY(-4px);
+            box-shadow: 6px 6px 0px var(--sand);
+        }
+
+        /* Skill tag */
+        .skill-tag {
+            border: 1px solid var(--sand);
+            color: var(--muted);
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .skill-tag:hover {
+            background: var(--ink);
+            color: var(--cream);
+        }
+
+        /* Divider ornament */
+        .ornament {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--sand);
+        }
+
+        .ornament::before,
+        .ornament::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--sand);
+        }
+
+        /* Nav dot */
+        .nav-dot::before {
+            content: '·';
+            color: var(--rust);
+            margin-right: 6px;
+        }
+
+        /* Rust accent line */
+        .accent-line {
+            width: 40px;
+            height: 3px;
+            background: var(--rust);
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+
+    <!-- ─── NAV ─────────────────────────────────── -->
+    <nav class="sticky top-0 z-50 border-b"
+        style="background:rgba(245,240,232,0.92);border-color:var(--sand);backdrop-filter:blur(8px);">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="{% url 'home_page' %}" class="serif font-bold text-lg tracking-tight"
+                style="color:var(--ink)">AM.</a>
+            <div class="flex gap-6 text-xs tracking-widest uppercase" style="color:var(--muted);">
+                <a href="#work" class="link-underline nav-dot">Work</a>
+                <a href="#about" class="link-underline nav-dot">About</a>
+                <a href="#contact" class="link-underline nav-dot">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div style="color: black;">
+        {{ message }}
+    </div>
+
+    <!-- ─── HERO ─────────────────────────────────── -->
+    <header class="max-w-5xl mx-auto px-6 pt-24 pb-20">
+        <p class="fade-up text-xs tracking-widest uppercase mb-4" style="color:var(--rust);">
+            <i class="fa fa-map-marker mr-1"></i> San Francisco, CA
+        </p>
+        <h1 class="fade-up delay-1 serif font-black leading-none mb-6"
+            style="font-size:clamp(3rem,8vw,6.5rem);color:var(--ink);letter-spacing:-0.02em;">
+            Alex<br />Mercer
+        </h1>
+        <p class="fade-up delay-2 text-sm leading-relaxed max-w-xl mb-10" style="color:var(--muted);">
+            Full-stack product engineer. I craft thoughtful digital experiences — from design systems to shipped
+            features — with care for craft and usability.
+        </p>
+        <div class="fade-up delay-3 flex items-center gap-4 flex-wrap">
+            <a href="#work"
+                class="inline-flex items-center gap-2 px-5 py-2.5 text-xs tracking-widest uppercase font-medium transition-all"
+                style="background:var(--ink);color:var(--cream);" onmouseover="this.style.background='var(--rust)'"
+                onmouseout="this.style.background='var(--ink)'">
+                View Work <i class="fa fa-arrow-right"></i>
+            </a>
+            <a href="#contact"
+                class="inline-flex items-center gap-2 px-5 py-2.5 text-xs tracking-widest uppercase font-medium border transition-all"
+                style="border-color:var(--sand);color:var(--muted);"
+                onmouseover="this.style.borderColor='var(--rust)';this.style.color='var(--rust)'"
+                onmouseout="this.style.borderColor='var(--sand)';this.style.color='var(--muted)'">
+                Get in Touch
+            </a>
+        </div>
+    </header>
+
+    <!-- ─── MARQUEE STRIP ────────────────────────── -->
+    <div class="border-y py-3 overflow-hidden" style="border-color:var(--sand);background:var(--ink);">
+        <div
+            style="display:flex;gap:48px;animation:marquee 18s linear infinite;white-space:nowrap;transform:translateX(50%);">
+
+            {% for skill in skills %}
+            <span style="color:var(--sand);font-size:0.7rem;letter-spacing:0.15em;">{{ skill.name|upper }}
+            </span>
+
+            {% if not forloop.last %}
+            <span style="color:var(--rust);font-size:0.7rem;">✦</span>
+            {% endif %}
+
+            {% endfor %}
+
+        </div>
+    </div>
+    <style>
+        @keyframes marquee {
+            from {
+                transform: translateX(50%);
+            }
+
+            to {
+                transform: translateX(-100%);
+            }
+        }
+    </style>
+
+    <!-- ─── WORK ──────────────────────────────────── -->
+    <section id="work" class="max-w-5xl mx-auto px-6 py-24">
+        <div class="flex items-end justify-between mb-12">
+            <div>
+                <div class="accent-line mb-3"></div>
+                <h2 class="serif font-bold text-3xl" style="color:var(--ink);">Selected Work</h2>
+            </div>
+            <span class="text-xs tracking-widest uppercase" style="color:var(--muted);">2022 – 2025</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            {% for project in projects %}
+            <a href="{% url 'project_detail_page' project.id %}" class="project-card p-7 block"
+                style="background:white;">
+                <div class="flex justify-between items-start mb-5">
+                    <span class="text-xs tracking-widest uppercase px-2 py-1 skill-tag">SaaS · 2025</span>
+                    <i class="fa fa-arrow-right" style="color:var(--rust);"></i>
+                </div>
+                <h3 class="serif font-bold text-xl mb-2" style="color:var(--ink);"> {{ project.name }} </h3>
+                <p class="text-xs leading-relaxed mb-5" style="color:var(--muted);">
+                    {{ project.description|truncatechars:100 }}
+                </p>
+                <div class="flex gap-2 flex-wrap">
+                    <span class="skill-tag px-2 py-1">React</span>
+                    <span class="skill-tag px-2 py-1">Recharts</span>
+                    <span class="skill-tag px-2 py-1">Node</span>
+                </div>
+            </a>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <!-- ─── DIVIDER ───────────────────────────────── -->
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="ornament text-xs tracking-widest uppercase" style="color:var(--sand);">About</div>
+    </div>
+
+    <!-- ─── ABOUT ─────────────────────────────────── -->
+    <section id="about" class="max-w-5xl mx-auto px-6 py-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+
+            <!-- Text -->
+            <div>
+                <div class="accent-line mb-3"></div>
+                <h2 class="serif font-bold text-3xl mb-6" style="color:var(--ink);">About Me</h2>
+                <p class="text-sm leading-relaxed mb-4" style="color:var(--muted);">
+                    I'm a product engineer with 6 years of experience building digital products end-to-end. I bridge the
+                    gap between design and engineering — comfortable in Figma and equally at home in a codebase.
+                </p>
+                <p class="text-sm leading-relaxed mb-8" style="color:var(--muted);">
+                    Previously at <strong style="color:var(--ink);">Stripe</strong> and <strong
+                        style="color:var(--ink);">Linear</strong>. Currently freelancing and working on personal
+                    projects.
+                </p>
+                <a href="#" class="inline-flex items-center gap-2 text-xs tracking-widest uppercase link-underline"
+                    style="color:var(--rust);">
+                    <i class="fa fa-download"></i> Download Résumé
+                </a>
+            </div>
+
+            <!-- Skills grid -->
+            <div>
+                <p class="text-xs tracking-widest uppercase mb-4" style="color:var(--muted);">Core Skills</p>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-tag px-3 py-1.5">React / Next.js</span>
+                    <span class="skill-tag px-3 py-1.5">TypeScript</span>
+                    <span class="skill-tag px-3 py-1.5">Node.js</span>
+                    <span class="skill-tag px-3 py-1.5">GraphQL</span>
+                    <span class="skill-tag px-3 py-1.5">PostgreSQL</span>
+                    <span class="skill-tag px-3 py-1.5">Redis</span>
+                    <span class="skill-tag px-3 py-1.5">AWS / Vercel</span>
+                    <span class="skill-tag px-3 py-1.5">Figma</span>
+                    <span class="skill-tag px-3 py-1.5">Tailwind CSS</span>
+                    <span class="skill-tag px-3 py-1.5">Docker</span>
+                    <span class="skill-tag px-3 py-1.5">CI/CD</span>
+                    <span class="skill-tag px-3 py-1.5">Testing</span>
+                </div>
+
+                <p class="text-xs tracking-widest uppercase mt-8 mb-4" style="color:var(--muted);">Experience</p>
+                <div class="space-y-4">
+
+                    {% for ex in experiences %}
+
+                    <div class="flex justify-between items-start text-sm">
+                        <div>
+                            <span class="font-medium" style="color:var(--ink);">
+                                {{ ex.role }}
+                            </span>
+                            <span style="color:var(--muted);"> · {{ ex.organization }}</span>
+                        </div>
+                        <span class="text-xs" style="color:var(--muted);"> {{ ex.start_date|date:'Y' }}
+                            –
+                            {{ ex.end_date|date:'Y' }}
+                        </span>
+                    </div>
+                    <div style="height:1px;background:var(--sand);"></div>
+
+                    {% endfor %}
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CONTACT ───────────────────────────────── -->
+    <section id="contact" class="border-t" style="border-color:var(--sand);background:var(--ink);">
+        <div class="max-w-5xl mx-auto px-6 py-24">
+            <div class="accent-line mb-3" style="background:var(--rust);"></div>
+            <h2 class="serif font-bold text-3xl mb-3" style="color:var(--cream);">Let's Work Together</h2>
+            <p class="text-sm mb-10" style="color:var(--muted);">Open to freelance projects and full-time roles. Say
+                hello.</p>
+
+            <a href="mailto:alex@example.com"
+                class="inline-flex items-center gap-3 text-sm tracking-wide link-underline mb-12"
+                style="color:var(--cream);">
+                <i class="fa fa-envelope" style="color:var(--rust);"></i>
+                alex@example.com
+            </a>
+
+            <!-- Social links -->
+            <div class="flex gap-5 mt-4">
+                <a href="#" class="w-9 h-9 border flex items-center justify-center transition-all"
+                    style="border-color:#3a3530;color:var(--muted);"
+                    onmouseover="this.style.borderColor='var(--rust)';this.style.color='var(--rust)'"
+                    onmouseout="this.style.borderColor='#3a3530';this.style.color='var(--muted)'">
+                    <i class="fa fa-github"></i>
+                </a>
+                <a href="#" class="w-9 h-9 border flex items-center justify-center transition-all"
+                    style="border-color:#3a3530;color:var(--muted);"
+                    onmouseover="this.style.borderColor='var(--rust)';this.style.color='var(--rust)'"
+                    onmouseout="this.style.borderColor='#3a3530';this.style.color='var(--muted)'">
+                    <i class="fa fa-linkedin"></i>
+                </a>
+                <a href="#" class="w-9 h-9 border flex items-center justify-center transition-all"
+                    style="border-color:#3a3530;color:var(--muted);"
+                    onmouseover="this.style.borderColor='var(--rust)';this.style.color='var(--rust)'"
+                    onmouseout="this.style.borderColor='#3a3530';this.style.color='var(--muted)'">
+                    <i class="fa fa-twitter"></i>
+                </a>
+                <a href="#" class="w-9 h-9 border flex items-center justify-center transition-all"
+                    style="border-color:#3a3530;color:var(--muted);"
+                    onmouseover="this.style.borderColor='var(--rust)';this.style.color='var(--rust)'"
+                    onmouseout="this.style.borderColor='#3a3530';this.style.color='var(--muted)'">
+                    <i class="fa fa-dribbble"></i>
+                </a>
+            </div>
+
+            <p class="text-xs mt-16" style="color:#3a3530;">© 2025 Alex Mercer. Crafted with care.</p>
+        </div>
+    </section>
+
+</body>
+
+</html>

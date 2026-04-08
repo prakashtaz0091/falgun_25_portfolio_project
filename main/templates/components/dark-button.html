@@ -1,0 +1,15 @@
+<a href="#work"
+    class="inline-flex items-center gap-2 px-5 py-2.5 text-xs tracking-widest uppercase font-medium transition-all"
+    style="background:var(--ink);color:var(--cream);" onmouseover="this.style.background='var(--rust)'"
+    onmouseout="this.style.background='var(--ink)'">
+
+    {% if icon_pos == "left" %}
+    <i class="{{ icon_name }}"></i>
+    {{ button_text }}
+    {% else %}
+    {{ button_text }}
+    <i class="{{ icon_name }}"></i>
+    {% endif %}
+
+
+</a>

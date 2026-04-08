@@ -1,16 +1,18 @@
 from django.shortcuts import render
-from main.models import Project, Skill
+from main.models import Project, Skill, Experience
 
 def home(request):
     # handle data and prepare for UI
     
     projects_from_db = Project.objects.all()
     skills_from_db = Skill.objects.all()
+    experiences_from_db = Experience.objects.all()
     
     context = {
         "projects": projects_from_db,
         "message": "Welcome to my portfolio site...",
-        "skills": skills_from_db
+        "skills": skills_from_db,
+        "experiences": experiences_from_db
     }
     return render(request, "main/portfolio.html", context)
 
