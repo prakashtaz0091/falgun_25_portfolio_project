@@ -1,6 +1,10 @@
 {% extends 'main/base.html' %}
+{% load static %}
 
 {% block content %}
+
+<!-- <img src="{% static 'images/image.png' %}" alt="This is user's image" /> -->
+
 <!-- ─── HERO ─────────────────────────────────── -->
 <header class="max-w-5xl mx-auto px-6 pt-24 pb-20">
     <p class="fade-up text-xs tracking-widest uppercase mb-4" style="color:var(--rust);">
@@ -149,4 +153,70 @@
     </div>
 </section>
 
+<!-- ─── CONTACT ─────────────────────────────────── -->
+<section id="contact" class="max-w-5xl mx-auto px-6 py-24">
+    <div class="max-w-xl">
+
+        <div class="accent-line mb-3"></div>
+        <h2 class="serif font-bold text-3xl mb-2" style="color:var(--ink);">Contact Me</h2>
+        <p class="text-sm leading-relaxed mb-10" style="color:var(--muted);">
+            Have a project in mind or just want to say hello? Fill out the form below and I'll get back to you shortly.
+        </p>
+
+        <form method="post" action="{% url 'user_message_handle' %}" class="space-y-5">
+            {% csrf_token %}
+
+            <!-- Name & Email row -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs tracking-widest uppercase" style="color:var(--muted);">Name</label>
+                    <input type="text" placeholder="Your name"
+                        class="w-full text-sm px-4 py-2.5 border outline-none focus:ring-0 transition-colors"
+                        style="background:transparent; border-color:var(--sand); color:var(--ink);"
+                        onfocus="this.style.borderColor='var(--rust)'" onblur="this.style.borderColor='var(--sand)'"
+                        name="full_name" required />
+                </div>
+                <div class="flex flex-col gap-1.5">
+                    <label class="text-xs tracking-widest uppercase" style="color:var(--muted);">Email</label>
+                    <input type="email" placeholder="your@email.com"
+                        class="w-full text-sm px-4 py-2.5 border outline-none focus:ring-0 transition-colors"
+                        style="background:transparent; border-color:var(--sand); color:var(--ink);"
+                        onfocus="this.style.borderColor='var(--rust)'" onblur="this.style.borderColor='var(--sand)'"
+                        required name="email" />
+                </div>
+            </div>
+
+            <!-- Subject -->
+            <div class="flex flex-col gap-1.5">
+                <label class="text-xs tracking-widest uppercase" style="color:var(--muted);">Subject</label>
+                <input type="text" placeholder="What's it about?"
+                    class="w-full text-sm px-4 py-2.5 border outline-none focus:ring-0 transition-colors"
+                    style="background:transparent; border-color:var(--sand); color:var(--ink);"
+                    onfocus="this.style.borderColor='var(--rust)'" onblur="this.style.borderColor='var(--sand)'"
+                    required name="subject" />
+            </div>
+
+            <!-- Message -->
+            <div class="flex flex-col gap-1.5">
+                <label class="text-xs tracking-widest uppercase" style="color:var(--muted);">Message</label>
+                <textarea rows="5" placeholder="Tell me more..."
+                    class="w-full text-sm px-4 py-2.5 border outline-none focus:ring-0 transition-colors resize-none"
+                    style="background:transparent; border-color:var(--sand); color:var(--ink);"
+                    onfocus="this.style.borderColor='var(--rust)'" onblur="this.style.borderColor='var(--sand)'"
+                    required name="message"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="pt-2">
+                <button type="submit"
+                    class="inline-flex items-center gap-2 text-xs tracking-widest uppercase px-6 py-3 transition-colors"
+                    style="background:var(--rust); color:var(--cream, #fff);" onmouseover="this.style.opacity='0.85'"
+                    onmouseout="this.style.opacity='1'">
+                    <i class="fa fa-paper-plane"></i> Send Message
+                </button>
+            </div>
+
+        </form>
+    </div>
+</section>
 {% endblock %}

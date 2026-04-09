@@ -1,5 +1,48 @@
-from django.shortcuts import render
-from main.models import Project, Skill, Experience
+from django.shortcuts import render, redirect
+from main.models import Project, Skill, Experience, Query
+from django.db import IntegrityError
+
+
+def user_message_handle(request):
+    print("-------------User tried to send a message")
+    # print(request.POST)
+    # full_name = request.POST["full_name"]
+    form_full_name = request.POST.get("full_name")
+    form_email = request.POST.get("email")
+    form_subject = request.POST.get("subject")
+    form_message = request.POST.get("message")
+    
+    # try:
+    #     Query.objects.create(
+    #         full_name=form_full_name,
+    #         email=form_email,
+    #         subject=form_subject,
+    #         message=form_message  
+    #     )
+    # except IntegrityError as e:
+    #     print(e)
+    # else:
+    #     print("----------Query saved to db successfully")
+    # if len(form_full_name.strip()) < 3:
+    #     print("Invalid full name")
+        # return 
+        
+    q, created = Query.objects.get_or_create(
+        email=form_email,
+        defaults={
+            "full_name": form_full_name,
+            "subject":form_subject,
+            "message": form_message
+        }
+    )
+    
+    if created:
+        print("Your message has been saved successfully")
+    else:
+        print("Message from this email already exists")
+    
+    return redirect("home_page")
+
 
 def home(request):
     # handle data and prepare for UI

@@ -115,4 +115,8 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
-STATIC_URL = "static/"
+STATIC_URL = "assets/" # how static files can be accessed
+# STATIC_ROOT = 
+STATICFILES_DIRS = [ # where the static files are located
+    BASE_DIR / 'assets',
+]
