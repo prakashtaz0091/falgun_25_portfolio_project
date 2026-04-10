@@ -1,6 +1,27 @@
 from django.shortcuts import render, redirect
 from main.models import Project, Skill, Experience, Query
 from django.db import IntegrityError
+from main.forms import ContactForm
+
+
+def contact_form_handle(request):
+    submitted_form = ContactForm(request.POST, request=request)
+    
+    if submitted_form.is_valid():
+        submitted_form.save()
+        return redirect("home_page")
+    else:
+        projects_from_db = Project.objects.all()
+        skills_from_db = Skill.objects.all()
+        experiences_from_db = Experience.objects.all()
+        context = {
+            "projects": projects_from_db,
+            "message": "Welcome to my portfolio site...",
+            "skills": skills_from_db,
+            "experiences": experiences_from_db,
+            "contact_form": submitted_form
+        }
+        return render(request, "main/portfolio.html", context)
 
 
 def user_message_handle(request):
@@ -51,11 +72,14 @@ def home(request):
     skills_from_db = Skill.objects.all()
     experiences_from_db = Experience.objects.all()
     
+    contact_form = ContactForm()
+    
     context = {
         "projects": projects_from_db,
         "message": "Welcome to my portfolio site...",
         "skills": skills_from_db,
-        "experiences": experiences_from_db
+        "experiences": experiences_from_db,
+        "contact_form": contact_form
     }
     return render(request, "main/portfolio.html", context)
 

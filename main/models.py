@@ -6,6 +6,9 @@ class Project(models.Model):
     description = models.TextField()
     my_role = models.CharField(max_length=100)
     
+    def __str__(self):
+        return self.name
+    
     
 class Skill(models.Model):
     name = models.CharField(max_length=80)
@@ -26,4 +29,24 @@ class Query(models.Model):
     
     created_at = models.DateTimeField(auto_now_add=True)
     ip_address = models.GenericIPAddressField(null=True)
+
+
+class Tech(models.Model):
+    name = models.CharField(max_length=50)
     
+    def __str__(self):
+        return self.name
+    
+    
+class ProjectTech(models.Model):
+    project = models.ForeignKey("Project", on_delete=models.CASCADE)
+    tech = models.ForeignKey("Tech", on_delete=models.CASCADE)
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+    
+    def __str__(self):
+        return f"{self.project} - {self.tech}"
+    
+    class Meta:
+        unique_together = ("project", "tech")
